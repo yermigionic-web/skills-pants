@@ -164,15 +164,17 @@
     }
     .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .brand img, .brand-fallback {
-      width: 36px; height: 36px;
-      border-radius: 12px;
-      background: #1A1620;
-      box-shadow: 0 4px 10px rgb(44 39 51 / .12);
+      height: 44px;
+      width: auto;
+      background: none;
+      box-shadow: none;
+      border-radius: 0;
     }
     .brand img { object-fit: contain; }
     .brand-fallback {
       display: none; place-items: center;
-      color: #fff; font: 700 11px var(--font-mono);
+      width: 44px;
+      color: var(--ink); font: 700 12px var(--font-mono);
     }
     .brand-copy { min-width: 0; line-height: 1.25; }
     .brand-copy strong {
