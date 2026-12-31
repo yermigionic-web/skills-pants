@@ -171,14 +171,15 @@
     .intro-kicker .mono { color: #BEF264; font-size: 11px; }
     .goddess-stage {
       position: relative;
-      height: 240px;
+      height: min(52vh, 420px);
       border: 2px dashed #3F3F46;
       background: #09090B;
       overflow: hidden;
       margin-bottom: 16px;
     }
     .goddess-stage img {
-      width: 100%; height: 100%; object-fit: cover;
+      width: 100%; height: 100%; object-fit: contain; object-position: center bottom;
+      background: #09090B;
     }
     .goddess-fallback {
       display: none;
@@ -333,15 +334,21 @@
       gap: 18px;
       padding: 16px;
     }
+    .game-body .look-frame {
+      aspect-ratio: auto;
+      height: min(38vh, 320px);
+    }
     .look-frame, .img-frame {
       position: relative;
-      aspect-ratio: 3 / 4;
+      aspect-ratio: 2 / 3;
       border: 2px solid var(--ink);
-      background: #F4F4F5;
+      background:
+        radial-gradient(circle at 50% 18%, #FFFcf7 0 28%, transparent 29%),
+        linear-gradient(#F7F5F0, #EDE9FE);
       overflow: hidden;
     }
     .look-frame img, .img-frame img, .modal-photo img {
-      width: 100%; height: 100%; object-fit: cover;
+      width: 100%; height: 100%; object-fit: contain; object-position: center bottom;
     }
     .img-fallback, .look-fallback {
       display: none;
@@ -365,7 +372,9 @@
     .game-copy .sub { margin: 4px 0 0; color: var(--ink-soft); }
     .choice-row {
       display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-      padding: 0 16px 16px;
+      padding: 8px 16px 16px;
+      position: sticky; bottom: 0; z-index: 6;
+      background: var(--paper);
     }
     .choice-row .btn {
       min-height: 78px;
@@ -454,7 +463,7 @@
       background: #F4F4F5;
       font-size: 11px; font-weight: 700;
     }
-    .sku-card .img-frame { aspect-ratio: 4 / 5; border: 0; border-bottom: 2px solid var(--ink); }
+    .sku-card .img-frame { aspect-ratio: 2 / 3; border: 0; border-bottom: 2px solid var(--ink); }
     .sku-body { padding: 12px; }
     .char-name { margin: 0; font-size: 22px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .badge-skirt, .badge-pants, .badge-hidden {
@@ -607,11 +616,11 @@
       .topbar { padding: 8px 10px; }
       .fit-toggles { grid-template-columns: 1fr; }
       .stage { padding: 10px 10px 24px; }
-      #gameStage { padding-bottom: 150px; }
+      #gameStage { padding-bottom: 168px; }
       .reel-window, .reel-item { height: 48px; }
       .reel-item { font-size: 20px; }
       .game-body { padding: 8px; gap: 8px; }
-      .game-body .look-frame { aspect-ratio: auto; height: 132px; }
+      .game-body .look-frame { aspect-ratio: auto; height: 168px; }
       .game-copy .barcode { display: none; }
       .game-copy .sub { font-size: 13px; }
       .choice-row {
@@ -794,7 +803,17 @@
     const IMAGE_PATHS = {
       logo: "assets/logo/skills-pants-logo.png",
       goddessIdle: "assets/goddess_idle.png",
-      character: (id, fit) => `assets/${id}_${fit}.png`
+      goddessAdvent: "assets/goddess_advent.png",
+      // 업로드 파일명과 내부 id가 다른 칸만 여기서 맞춘다.
+      fileId: {
+        kim_sanyeong: "kim_sanyoung",
+        lee_songgyeong: "lee_songkyung",
+        jeong_yuwol: "jung_yuwol"
+      },
+      character: (id, fit) => {
+        const fileId = IMAGE_PATHS.fileId[id] || id;
+        return `assets/standing/${fit}/${fileId}_${fit}.png`;
+      }
     };
 
     /* ============================================================
@@ -1173,6 +1192,25 @@
       if (img.complete && img.naturalWidth === 0) img.onerror();
     }
 
+    function bindGoddessImage() {
+      const img = $("goddessImg");
+      const fallback = $("goddessFallback");
+      img.onload = () => {
+        img.classList.remove("hidden");
+        fallback.classList.remove("show");
+      };
+      img.onerror = () => {
+        if (img.dataset.triedIdle !== "1") {
+          img.dataset.triedIdle = "1";
+          img.src = IMAGE_PATHS.goddessIdle;
+          return;
+        }
+        img.classList.add("hidden");
+        fallback.classList.add("show");
+      };
+      img.src = IMAGE_PATHS.goddessAdvent;
+    }
+
     function bindStaticImage(img, fallbackEl, src) {
       img.onerror = () => {
         img.classList.add("hidden");
@@ -1377,7 +1415,7 @@
             </div>
             <div class="img-frame">
               ${open ? "" : `<span class="lock-chip">LOCK</span>`}
-              <img alt="${open ? char.name : "잠긴 캐릭터"}" data-src="${IMAGE_PATHS.character(char.id, "default")}" />
+              <img alt="${open ? char.name : "잠긴 캐릭터"}" ${open ? `data-src="${IMAGE_PATHS.character(char.id, "default")}"` : ""} />
               <div class="img-fallback"></div>
             </div>
             <div class="sku-body">
@@ -1394,10 +1432,16 @@
 
       grid.querySelectorAll(".sku-card").forEach((card) => {
         const char = CHARACTERS.find((c) => c.id === card.dataset.id);
+        const open = state.unlocked.has(char.id);
         const img = card.querySelector("img");
         const fallback = card.querySelector(".img-fallback");
         fillFallback(fallback, char, "default", "#1 기본", !open);
-        bindImage(img, fallback, img.dataset.src);
+        if (open) bindImage(img, fallback, img.dataset.src);
+        else {
+          img.removeAttribute("src");
+          img.classList.add("hidden");
+          fallback.classList.add("show");
+        }
         card.addEventListener("click", () => {
           sfx.click();
           if (!state.unlocked.has(char.id)) {
@@ -1463,7 +1507,7 @@
     /* ---------- boot ---------- */
     function boot() {
       bindStaticImage($("brandLogo"), $("brandFallback"), IMAGE_PATHS.logo);
-      bindStaticImage($("goddessImg"), $("goddessFallback"), IMAGE_PATHS.goddessIdle);
+      bindGoddessImage();
       syncSfxButton();
       typeGoddess();
 
