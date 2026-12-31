@@ -202,6 +202,24 @@
       box-shadow: 0 0 0 3px rgb(212 245 140 / .7);
     }
     #sfxToggle:active { translate: 0 1px; }
+    .top-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }
+    .now-playing {
+      margin: 0;
+      min-height: 36px;
+      padding: 0 14px;
+      display: inline-flex; align-items: center;
+      border: 1px solid rgb(122 90 240 / .18);
+      border-radius: var(--pill);
+      background: linear-gradient(180deg, #fff, #F6F1FF);
+      box-shadow: 0 1px 0 #fff inset, 0 6px 14px rgb(122 90 240 / .08);
+      color: var(--skirt-deep);
+      font: 500 11px/1.2 var(--font-mono);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .now-playing.is-playing {
+      box-shadow: 0 1px 0 #fff inset, 0 0 0 3px rgb(212 245 140 / .45), 0 6px 14px rgb(122 90 240 / .1);
+    }
 
     /* ---------- image frames ---------- */
     .look-frame, .img-frame {
@@ -828,8 +846,11 @@
       .modal-grid { grid-template-columns: 340px minmax(0, 1fr); }
     }
     @media (max-width: 760px) {
-      .topbar { padding: 0 14px; }
-      #sfxToggle { min-height: 40px; }
+      :root { --topbar: 104px; }
+      .topbar { height: auto; min-height: var(--topbar); padding: 8px 14px; flex-wrap: wrap; }
+      .top-actions { width: 100%; }
+      .now-playing { min-width: 0; flex: 1; min-height: 40px; padding: 0 10px; font-size: 10px; letter-spacing: 0; }
+      #sfxToggle { min-height: 40px; min-width: 86px; padding-inline: 10px; }
       .stage { padding: 14px 14px 32px; }
 
       .intro { padding: calc(var(--topbar) + 14px) 14px 18px; }
@@ -916,8 +937,10 @@
       </div>
     </div>
     <div class="top-actions">
+      <p class="now-playing" id="nowPlaying">♬ NOW PLAYING ― Skirt-Pants Civil WAR!</p>
       <button class="btn btn-sm" id="sfxToggle" type="button" aria-pressed="true">SFX ON</button>
     </div>
+    <audio id="bgm" loop preload="auto" src="assets/bgm/Skirt-Pants%20Civil%20WAR!.mp3"></audio>
   </header>
 
   <!-- Phase 1 -->
@@ -1322,6 +1345,7 @@
     const STORAGE_UNLOCK = "skills-pants-unlocked";
     const STORAGE_SFX = "skills-pants-sfx";
     const GODDESS_LINE = "흠... 심심하넹... 재미있는 거 해 볼까?!";
+    const BGM_VOLUME = 0.46;
 
     const state = {
       unlocked: new Set(JSON.parse(localStorage.getItem(STORAGE_UNLOCK) || "[]")),
@@ -1776,12 +1800,32 @@
       state.modalChar = null;
     }
 
+    /* ---------- bgm ---------- */
+    function syncNowPlaying() {
+      const audio = $("bgm");
+      $("nowPlaying").classList.toggle("is-playing", !audio.paused && !audio.ended);
+    }
+
+    function startBgm() {
+      const audio = $("bgm");
+      audio.volume = BGM_VOLUME;
+      const play = audio.play();
+      if (play && play.then) play.then(syncNowPlaying).catch(() => {});
+      else syncNowPlaying();
+    }
+
     /* ---------- boot ---------- */
     function boot() {
       bindStaticImage($("brandLogo"), $("brandFallback"), IMAGE_PATHS.logo);
       bindGoddessImage();
       syncSfxButton();
       typeGoddess();
+      $("bgm").addEventListener("play", syncNowPlaying);
+      $("bgm").addEventListener("pause", syncNowPlaying);
+      startBgm();
+      const unlockBgm = () => startBgm();
+      document.addEventListener("pointerdown", unlockBgm);
+      document.addEventListener("keydown", unlockBgm);
 
       $("sfxToggle").addEventListener("click", () => {
         state.sfx = !state.sfx;
@@ -1791,6 +1835,7 @@
       });
       $("startBtn").addEventListener("click", () => {
         ensureAudio();
+        startBgm();
         sfx.start();
         state.replayAll = false;
         enterGame();
