@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>SKILLS-PANTS : 치마바지 내전</title>
+  <link rel="icon" href="assets/logo/skills-pants-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --paper: #FBF7F4;
+      --card: #FFFCFA;
+      --look: #F6F1F8;
+      --ink: #2C2733;
+      --ink-2: #5C5566;
+      --ink-3: #8A8294;
+      --line: rgb(92 70 120 / .12);
+      --line-strong: rgb(92 70 120 / .2);
+      --hair: rgb(92 70 120 / .16);
+      --stitch: #C4B8CE;
+      --skirt: #7A5AF0;
+      --skirt-deep: #5E3FD4;
+      --skirt-soft: #F3EEFF;
+      --pants: #3C3744;
+      --pants-soft: #F1EDF4;
+      --lime: #D4F58C;
+      --lime-deep: #B7E15C;
+      --rose: #FF8FB0;
+      --rose-soft: #FFE6EF;
+      --on-pop: #2C2733;
+
+      --font-ui: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      --font-mono: "JetBrains Mono", "Pretendard", ui-monospace, monospace;
+
+      --radius: 24px;
+      --radius-sm: 16px;
+      --pill: 9999px;
+      --shadow: 0 1px 0 rgb(255 255 255 / .9) inset, 0 10px 28px rgb(92 64 120 / .08);
+      --shadow-up: 0 1px 0 rgb(255 255 255 / .95) inset, 0 16px 36px rgb(92 64 120 / .14);
+      --glow-skirt: 0 8px 18px rgb(122 90 240 / .28);
+      --glow-lime: 0 8px 18px rgb(168 206 72 / .32);
+      --glow-pants: 0 8px 18px rgb(60 55 68 / .22);
+      --spring: linear(0, 0.36 11%, 0.8 23%, 1.03 34%, 1.09 42%, 1.06 52%, 1 68%, 0.995 80%, 1);
+      --snap: cubic-bezier(.2, .8, .2, 1);
+
+      --topbar: 60px;
+      --dots: radial-gradient(circle at 1px 1px, rgb(122 90 240 / .1) 1px, transparent 0);
+      --barcode: repeating-linear-gradient(90deg,
+        rgb(44 39 51 / .55) 0 2px, transparent 2px 4px, rgb(44 39 51 / .55) 4px 5px, transparent 5px 8px,
+        rgb(44 39 51 / .55) 8px 11px, transparent 11px 12px, rgb(44 39 51 / .55) 12px 13px, transparent 13px 17px,
+        rgb(44 39 51 / .55) 17px 19px, transparent 19px 21px);
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: var(--font-ui);
+      font-weight: 500;
+      line-height: 1.6;
+      color: var(--ink);
+      background:
+        radial-gradient(920px 520px at 6% -8%, rgb(232 222 255 / .95), transparent 58%),
+        radial-gradient(760px 480px at 100% -4%, rgb(255 214 228 / .8), transparent 54%),
+        radial-gradient(680px 460px at 78% 108%, rgb(220 245 196 / .62), transparent 58%),
+        var(--dots) 0 0 / 22px 22px,
+        var(--paper);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body:has(.intro:not(.hidden)) { overflow: hidden; }
+    /* touch only: a classic desktop scrollbar would vanish and shift the page */
+    @media (hover: none) { body:has(.modal:not(.hidden)) { overflow: hidden; } }
+    h1, h2, h3, p { margin: 0; }
+    button { font: inherit; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .hidden { display: none !important; }
+    :focus-visible { outline: 2px solid var(--skirt); outline-offset: 3px; }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      line-height: 1.4;
+      font-variant-ligatures: none;
+    }
+    .barcode { height: 14px; width: 105px; border-radius: 2px; background: var(--barcode); opacity: .7; }
+
+    /* ---------- buttons, stickers ---------- */
+    .btn {
+      appearance: none;
+      cursor: pointer;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--pill);
+      background: linear-gradient(180deg, #fff, #FBF7F4);
+      box-shadow: 0 1px 0 #fff inset, 0 6px 14px rgb(92 64 120 / .08);
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      touch-action: manipulation;
+      transition: translate .22s var(--spring), box-shadow .22s var(--snap), background-color .15s, color .15s, filter .15s;
+    }
+    .btn:active {
+      translate: 0 1px;
+      filter: brightness(.98);
+      transition-duration: .06s;
+    }
+    .btn-sm { padding: 8px 14px; font-size: 13px; }
+    .btn-lime {
+      border-color: transparent;
+      background: linear-gradient(180deg, #E7FBA8, var(--lime));
+      color: var(--on-pop);
+      box-shadow: 0 1px 0 rgb(255 255 255 / .7) inset, var(--glow-lime);
+    }
+    .btn-skirt {
+      border-color: transparent;
+      background: linear-gradient(180deg, #9B84F6, var(--skirt));
+      color: #fff;
+      box-shadow: 0 1px 0 rgb(255 255 255 / .35) inset, var(--glow-skirt);
+    }
+    .btn-pants {
+      border-color: transparent;
+      background: linear-gradient(180deg, #56515E, var(--pants));
+      color: #fff;
+      box-shadow: 0 1px 0 rgb(255 255 255 / .18) inset, var(--glow-pants);
+    }
+
+    .sticker {
+      display: inline-flex;
+      align-items: center;
+      border: 0;
+      border-radius: var(--pill);
+      padding: 4px 9px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      color: var(--on-pop);
+      white-space: nowrap;
+      box-shadow: 0 1px 0 rgb(255 255 255 / .75) inset, 0 2px 6px rgb(80 60 90 / .08);
+    }
+    .sticker-lime { background: linear-gradient(180deg, #E8FCB0, var(--lime)); }
+    .sticker-rose { background: linear-gradient(180deg, #FFC2D4, var(--rose)); color: #4A2030; }
+
+    /* ---------- top bar ---------- */
+    .topbar {
+      position: sticky; top: 0; z-index: 90;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      height: var(--topbar);
+      padding: 0 20px;
+      background: rgb(251 247 244 / .78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand img, .brand-fallback {
+      width: 36px; height: 36px;
+      border-radius: 12px;
+      background: #1A1620;
+      box-shadow: 0 4px 10px rgb(44 39 51 / .12);
+    }
+    .brand img { object-fit: contain; }
+    .brand-fallback {
+      display: none; place-items: center;
+      color: #fff; font: 700 11px var(--font-mono);
+    }
+    .brand-copy { min-width: 0; line-height: 1.25; }
+    .brand-copy strong {
+      display: block;
+      font-weight: 800; font-size: 16px; letter-spacing: -0.03em;
+    }
+    .brand-copy span { font-size: 12px; color: var(--ink-3); }
+    #sfxToggle {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-width: 94px; min-height: 36px;
+      padding: 0 14px;
+      background: rgb(255 255 255 / .7);
+      box-shadow: none;
+      font: 500 11px var(--font-mono); letter-spacing: 0.06em;
+    }
+    #sfxToggle::before {
+      content: ""; width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #D9D2E0;
+      box-shadow: 0 0 0 3px rgb(212 245 140 / 0);
+      transition: background-color .15s, box-shadow .15s;
+    }
+    #sfxToggle[aria-pressed="true"]::before {
+      background: #8FCB3A;
+      box-shadow: 0 0 0 3px rgb(212 245 140 / .7);
+    }
+    #sfxToggle:active { translate: 0 1px; }
+
+    /* ---------- image frames ---------- */
+    .look-frame, .img-frame {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: var(--dots) 0 0 / 12px 12px var(--look);
+    }
+    .look-frame img, .img-frame img {
+      width: 100%; height: 100%;
+      object-fit: contain; object-position: bottom center;
+    }
+    .img-fallback, .look-fallback {
+      display: none;
+      position: absolute; inset: 0;
+      padding: 14px;
+      flex-direction: column; justify-content: space-between;
+    }
+    .img-fallback.show, .look-fallback.show { display: flex; }
+    .lookbook-figure { flex: 1; min-height: 0; display: grid; place-items: center; }
+    .lookbook-figure svg { width: min(200px, 78%); height: auto; }
+
+    /* ---------- phase 1: intro ---------- */
+    .intro {
+      position: fixed; inset: 0; z-index: 80;
+      display: grid; place-items: center;
+      padding: calc(var(--topbar) + 28px) 24px 28px;
+      background:
+        radial-gradient(820px 520px at 18% 8%, rgb(122 90 240 / .34), transparent 58%),
+        radial-gradient(680px 460px at 92% 88%, rgb(255 143 176 / .2), transparent 55%),
+        #17131C;
+      overflow: auto;
+      transition: opacity .3s ease, display .3s allow-discrete;
+    }
+    .intro.hidden { opacity: 0; pointer-events: none; }
+    .intro::before {
+      content: "";
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+      opacity: .12; pointer-events: none;
+    }
+    .intro-scan {
+      position: fixed; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 22%, rgb(255 255 255 / .55) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 78% 18%, rgb(255 214 228 / .7) 0 1.2px, transparent 1.8px),
+        radial-gradient(circle at 64% 76%, rgb(212 245 140 / .55) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 30% 84%, rgb(255 255 255 / .4) 0 1px, transparent 1.5px);
+      opacity: .7;
+    }
+    .intro-panel {
+      --h: clamp(400px, 100svh - var(--topbar) - 72px, 600px);
+      position: relative;
+      display: grid;
+      grid-template-columns: min(var(--h) * .75, 50%) minmax(0, 1fr);
+      align-items: stretch;
+      width: min(960px, 100%);
+      overflow: hidden;
+      border: 1px solid rgb(255 255 255 / .55);
+      border-radius: 28px;
+      background: var(--card);
+      box-shadow: 0 24px 60px rgb(12 8 20 / .35), 0 0 0 1px rgb(255 255 255 / .08);
+      animation: rise .6s var(--spring) both;
+    }
+    .intro-copy { position: relative; }
+    .intro-copy::after {
+      content: "✦";
+      position: absolute; right: 22px; bottom: 108px;
+      color: var(--rose);
+      font-size: 13px;
+      opacity: .75;
+      pointer-events: none;
+    }
+    .goddess-stage {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: #17131C;
+    }
+    .goddess-stage img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+    .intro-copy {
+      display: flex; flex-direction: column;
+      min-width: 0;
+      padding: 28px 32px 32px;
+    }
+    .intro-kicker {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .intro-kicker .mono { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .intro-kicker .mono::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--rose);
+      box-shadow: 0 0 0 4px rgb(255 143 176 / .22);
+      animation: live 1.6s ease-in-out infinite;
+    }
+    .goddess-line {
+      margin-block: auto;
+      min-height: 2.5em;
+      max-width: 8.3em;
+      font-weight: 800;
+      font-size: clamp(32px, 4.1vw, 50px);
+      letter-spacing: -0.045em;
+      line-height: 1.25;
+    }
+    .caret {
+      display: inline-block;
+      width: .09em; height: .9em;
+      margin: 0 -.2em 0 .1em;
+      vertical-align: -.08em;
+      border-radius: 2px;
+      background: var(--skirt);
+      animation: blink .8s steps(1) infinite;
+    }
+    .intro-start {
+      width: 100%; min-height: 64px; padding-inline: 8px;
+      white-space: nowrap;
+      font-weight: 800; font-size: 19px;
+      background: var(--pants-soft); color: var(--ink-3);
+      border-color: transparent;
+      box-shadow: none;
+      pointer-events: none;
+    }
+    .intro-start.ready {
+      background: linear-gradient(180deg, #E7FBA8, var(--lime));
+      color: var(--on-pop);
+      border-color: transparent;
+      box-shadow: 0 1px 0 rgb(255 255 255 / .7) inset, var(--glow-lime);
+      pointer-events: auto;
+      animation: pop .5s var(--spring);
+    }
+
+    /* CSS silhouette shown only when the goddess image is missing */
+    .goddess-fallback { display: none; position: absolute; inset: 0; place-items: center; background: #2A2140; }
+    .goddess-fallback.show { display: grid; }
+    .goddess-sil { position: relative; width: 168px; height: 210px; animation: glitch 1.8s infinite; }
+    .goddess-sil > div { position: absolute; }
+    .goddess-sil .bun { left: 78px; top: 2px; width: 28px; height: 22px; background: #9B84F6; border-radius: 50%; }
+    .goddess-sil .hair { left: 46px; top: 16px; width: 78px; height: 62px; background: #7A5AF0; border-radius: 42px 38px 20px 24px; }
+    .goddess-sil .face { left: 58px; top: 34px; width: 54px; height: 50px; background: #F5F3FF; border-radius: 46%; filter: blur(2px); }
+    .goddess-sil .body { left: 34px; top: 82px; width: 100px; height: 68px; background: #5C5566; border-radius: 22px 22px 10px 10px; }
+    .goddess-sil .sleeve-l, .goddess-sil .sleeve-r { top: 90px; width: 22px; height: 48px; background: #6E6878; border-radius: 12px; }
+    .goddess-sil .sleeve-l { left: 18px; rotate: 12deg; }
+    .goddess-sil .sleeve-r { right: 18px; rotate: -18deg; }
+    .goddess-sil .pants { left: 28px; top: 142px; width: 112px; height: 58px; background: #7A5AF0; border-radius: 6px 6px 28px 28px; }
+    .goddess-sil .popcorn { right: 4px; top: 108px; width: 24px; height: 30px; background: var(--rose); border-radius: 6px; }
+    .goddess-sil .cup { left: 6px; top: 112px; width: 16px; height: 26px; background: #C4A574; border-radius: 0 0 6px 6px; }
+    .img-tag {
+      position: absolute; left: 12px; bottom: 12px;
+      padding: 4px 9px; border-radius: var(--pill);
+      background: var(--lime); color: var(--on-pop);
+      font: 700 11px var(--font-mono);
+    }
+
+    /* ---------- phase 2: identifier ---------- */
+    .stage { display: none; margin: 0 auto; padding: 24px 20px 48px; max-width: 1240px; }
+    .stage.active { display: block; animation: rise .45s var(--snap) both; }
+    #gameStage { max-width: 860px; }
+
+    .skip-link {
+      display: block;
+      margin: 0 0 6px auto; padding: 6px 0;
+      background: none; border: 0; cursor: pointer;
+      font-size: 12px; color: var(--ink-3);
+      text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+    }
+    .game-head { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 16px; }
+    .progress-wrap { flex: 1; min-width: 0; }
+    .progress-meta {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 8px;
+      font-size: 14px; font-weight: 700; letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-bar {
+      position: relative;
+      height: 12px;
+      overflow: hidden;
+      border: 0;
+      border-radius: var(--pill);
+      background: #EFE6F4;
+      box-shadow: inset 0 1px 2px rgb(92 70 120 / .1);
+    }
+    .progress-bar > span {
+      display: block; height: 100%; width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #C4B5FD, var(--skirt) 58%, var(--rose));
+      box-shadow: 0 1px 0 rgb(255 255 255 / .45) inset;
+      transition: width .5s var(--spring);
+    }
+    .progress-bar::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgb(255 255 255 / .5), transparent 58%);
+      pointer-events: none;
+    }
+    .combo-badge {
+      padding: 8px 12px;
+      border: 0;
+      border-radius: var(--pill);
+      background: linear-gradient(180deg, #E8FCB0, var(--lime));
+      color: var(--on-pop);
+      font: 700 12px/1.2 var(--font-mono); letter-spacing: 0.04em;
+      box-shadow: 0 1px 0 rgb(255 255 255 / .75) inset, 0 4px 10px rgb(168 206 72 / .28);
+    }
+
+    .slot-machine {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .slot-top .mono::before {
+      content: "✦ ";
+      color: var(--skirt);
+      letter-spacing: 0;
+    }
+    .slot-top {
+      display: flex; justify-content: flex-start; align-items: center; gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line);
+      border-radius: 27px 27px 0 0;
+      background: linear-gradient(180deg, #fff, #FBF7FC);
+    }
+    .game-body { display: grid; grid-template-columns: minmax(0, 384px) minmax(0, 1fr); }
+    .game-body .look-frame {
+      border-right: 1px solid var(--line);
+      border-radius: 0 0 0 27px;
+    }
+    .game-body .look-frame > img { padding: 14px 12px 8px; }
+
+    .game-copy { display: flex; flex-direction: column; min-width: 0; padding: 26px 26px 28px; }
+    .sku-meta { color: var(--ink-3); }
+
+    /* the reel spins in the exact spot where the name lands */
+    .name-slot { --slot: 52px; position: relative; height: var(--slot); margin-top: 8px; }
+    .name-slot h2, .reel-item {
+      height: var(--slot);
+      font-weight: 800; font-size: 36px; letter-spacing: -0.045em; line-height: var(--slot);
+      white-space: nowrap;
+    }
+    .reel-window {
+      position: absolute; inset: 0 -8px;
+      padding-inline: 12px;
+      overflow: hidden;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #E8FCB0, var(--lime));
+      color: var(--on-pop);
+      box-shadow: 0 1px 0 rgb(255 255 255 / .7) inset;
+      visibility: hidden;
+    }
+    .reel-track { will-change: transform; }
+    .slot-machine:has(#pickSkirt:disabled) .reel-window { visibility: visible; }
+    .slot-machine:has(#pickSkirt:disabled) .name-slot h2 { visibility: hidden; }
+
+    .game-copy .sub { margin-top: 4px; color: var(--ink-2); font-size: 15px; }
+    .hint-card {
+      margin-top: 22px; padding: 16px 18px;
+      border: 1px solid rgb(122 90 240 / .12);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #FBF8FF, #F6F1FC);
+    }
+    .hint-card .mono { color: var(--ink-3); }
+    .hint-card p { margin-top: 6px; min-height: 3.3em; font-size: 17px; font-weight: 600; line-height: 1.65; letter-spacing: -0.015em; }
+    .game-copy > .barcode { width: 100%; height: 18px; margin: auto 0 20px; }
+
+    .choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .choice-row .btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 60px; padding: 0 12px;
+      font-weight: 800; font-size: 19px;
+    }
+    .choice-row svg { width: 24px; height: 24px; flex: none; transition: rotate .3s var(--spring); }
+    .choice-row .btn:disabled {
+      cursor: progress;
+      background: var(--pants-soft); color: #A39AAD;
+      border-color: transparent; box-shadow: none;
+    }
+
+    /* spinning: silhouette only; landing: colour snaps in */
+    #gameImg:not([src]) { visibility: hidden; }
+    #gameImg { animation: develop .45s var(--snap); }
+    .slot-machine:has(#pickSkirt:disabled) #gameImg { animation: none; filter: brightness(0) opacity(.12); }
+    .slot-machine:has(#pickSkirt:disabled) .look-frame::after {
+      content: ""; position: absolute; inset: 0 0 auto;
+      height: 2px; background: linear-gradient(90deg, transparent, var(--skirt), transparent);
+      animation: sweep .6s ease-in-out infinite alternate;
+    }
+
+    .react-line {
+      position: absolute; inset: auto 12px 12px; z-index: 2;
+      padding: 11px 14px;
+      border-radius: 16px;
+      background: rgb(44 39 51 / .88);
+      color: #fff;
+      backdrop-filter: blur(8px);
+      font-size: 15px; font-weight: 700; line-height: 1.5; letter-spacing: -0.02em;
+      animation: pop .4s var(--spring);
+    }
+    .react-line:empty { display: none; }
+
+    /* ---------- verdicts ---------- */
+    .flash-stamp { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; pointer-events: none; }
+    .flash-stamp .stamp {
+      position: relative;
+      padding: .18em .55em;
+      border: 0;
+      border-radius: 28px;
+      background: linear-gradient(180deg, #E8FCB0, var(--lime));
+      color: var(--on-pop);
+      font-weight: 800; font-size: clamp(42px, 8vw, 84px); letter-spacing: -0.05em; line-height: 1.25;
+      box-shadow: 0 1px 0 rgb(255 255 255 / .8) inset, 0 18px 40px rgb(168 206 72 / .35);
+      rotate: -6deg;
+      animation: stamp .9s both;
+    }
+    .flash-stamp .stamp::after {
+      content: ""; position: absolute; inset: -6px;
+      border-radius: 34px;
+      border: 1px solid rgb(212 245 140 / .8);
+      animation: ring .5s .12s ease-out both;
+    }
+    .slot-machine.shake { animation: shake .3s linear; }
+
+    .warn-pop, .modal {
+      position: fixed; inset: 0;
+      display: grid; place-items: center;
+      padding: 20px;
+      background: rgb(44 32 58 / .38);
+      backdrop-filter: blur(10px);
+      transition: opacity .2s ease, display .2s allow-discrete;
+    }
+    .warn-pop.hidden, .modal.hidden { opacity: 0; pointer-events: none; }
+    @starting-style { .warn-pop, .modal { opacity: 0; } }
+    .warn-pop { z-index: 110; }
+    .warn-card {
+      width: min(400px, 100%);
+      padding: 24px;
+      border: 1px solid rgb(255 255 255 / .55);
+      border-radius: 24px;
+      background: linear-gradient(180deg, #FFD0DE, var(--rose));
+      color: #3A2430;
+      box-shadow: 0 18px 40px rgb(180 70 110 / .22);
+      animation: pop .45s var(--spring);
+    }
+    .warn-card h3 {
+      padding-bottom: 12px; border-bottom: 1px solid rgb(58 36 48 / .12);
+      font-weight: 800; font-size: 24px; letter-spacing: -0.04em; line-height: 1.3;
+    }
+    .warn-card p { margin: 14px 0 22px; font-size: 17px; font-weight: 600; line-height: 1.6; }
+    .warn-card .btn { width: 100%; min-height: 48px; background: #fff; }
+
+    /* ---------- phase 3: archive ---------- */
+    .complete-banner {
+      margin-bottom: 24px; padding: 14px 18px;
+      border: 1px solid rgb(168 206 72 / .35);
+      border-radius: 20px;
+      background: linear-gradient(180deg, #E8FCB0, var(--lime));
+      color: var(--on-pop);
+      font-weight: 700; letter-spacing: -0.02em;
+      box-shadow: var(--glow-lime);
+    }
+    .archive-hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin: 12px 0 24px; }
+    .archive-hero h1 { font-weight: 800; font-size: clamp(38px, 5.2vw, 64px); letter-spacing: -0.06em; line-height: 1.1; }
+    .archive-hero h1::after {
+      content: " ✦";
+      color: var(--rose);
+      font-size: .42em;
+      vertical-align: .35em;
+    }
+    .archive-hero p { margin-top: 8px; color: var(--ink-2); font-size: 16px; }
+    .archive-hero .barcode { width: 189px; height: 36px; flex: none; }
+
+    .tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; }
+    .tabs .btn { min-height: 42px; }
+    .tabs [data-filter] {
+      box-shadow: none;
+      background: rgb(255 255 255 / .72);
+    }
+    .tabs [data-filter]:active { translate: none; background: var(--pants-soft); }
+    .tabs .btn.active { background: var(--ink); color: #fff; border-color: transparent; }
+    .tabs [data-filter="skirt"].active { background: var(--skirt); }
+    .tabs [data-filter="pants"].active { background: var(--pants); }
+    #replayBtn { margin-left: auto; }
+
+    .sku-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+    .sku-card {
+      display: flex; flex-direction: column;
+      width: 100%; padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      text-align: left;
+      cursor: pointer;
+      transition: translate .22s var(--spring), box-shadow .22s var(--snap);
+    }
+    .sku-card > * { width: 100%; }
+    .sku-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sku-top .mono { font-size: 10px; letter-spacing: 0.03em; white-space: nowrap; }
+    .sku-top .sticker { font-size: 9px; padding: 3px 7px; letter-spacing: 0.02em; }
+    .sku-card .img-frame { border-bottom: 1px solid var(--line); }
+    .sku-card .img-frame img { padding: 10px 8px 4px; transform-origin: 50% 100%; transition: scale .35s var(--snap); }
+    .sku-body { display: flex; flex-direction: column; flex: 1; padding: 14px 12px; }
+    .char-name {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px;
+      font-weight: 800; font-size: 20px; letter-spacing: -0.04em; line-height: 1.3;
+    }
+    .badge-skirt, .badge-pants, .badge-hidden {
+      padding: 3px 8px;
+      border-radius: var(--pill);
+      font-size: 11px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.35;
+    }
+    .badge-skirt { background: var(--skirt-soft); color: var(--skirt-deep); }
+    .badge-pants { background: var(--pants-soft); color: var(--pants); }
+    .badge-hidden { background: var(--rose-soft); color: #9A3D5C; font-family: var(--font-mono); font-size: 10px; }
+    .sku-body .meta { margin: 6px 0 14px; color: var(--ink-3); font: 500 13px/1.5 var(--font-ui); letter-spacing: -0.02em; }
+    .sku-body .barcode { margin-top: auto; }
+    .sp-preview { margin-top: 10px; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+
+    .sku-card.locked { cursor: not-allowed; box-shadow: none; background: rgb(255 252 250 / .55); }
+    .sku-card.locked .char-name, .sku-card.locked .sp-preview { color: var(--ink-3); }
+    .sku-card.locked .barcode { opacity: .3; }
+    .sku-card.locked .img-fallback { padding: 0; }
+    .sku-card.locked .img-fallback > :not(.lookbook-figure) { display: none; }
+    /* flatten the placeholder figure into one dark shape, then pixelate over it */
+    .sku-card.locked .lookbook-figure svg { width: 132%; max-width: none; margin: 0 -16%; overflow: visible; }
+    .sku-card.locked svg :is(rect:nth-of-type(-n+2), text) { display: none; }
+    .sku-card.locked svg :is(path, ellipse, rect) { fill: #8A8294; stroke: none; opacity: 1; }
+    .sku-card.locked .img-frame::after {
+      content: ""; position: absolute; inset: 0;
+      background: repeating-conic-gradient(rgb(92 70 120 / .08) 0 25%, rgb(255 255 255 / .28) 0 50%) 0 0 / 24px 24px;
+      backdrop-filter: blur(7px);
+    }
+    .lock-chip {
+      position: absolute; inset: 0; z-index: 1; margin: auto;
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      font-size: 0;
+      background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Cpath d='M5.5 11h13v9h-13zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11M12 14.5v2.5'/%3E%3C/svg%3E") center / 22px no-repeat;
+      box-shadow: 0 8px 18px rgb(44 39 51 / .18);
+    }
+
+    /* ---------- detail sheet ---------- */
+    .modal { z-index: 120; }
+    .modal-sheet {
+      width: min(980px, 100%);
+      max-height: calc(100dvh - 40px);
+      overflow: auto; overscroll-behavior: contain;
+      border: 1px solid rgb(255 255 255 / .7);
+      border-radius: 28px;
+      background: var(--card);
+      box-shadow: 0 24px 64px rgb(40 28 55 / .24);
+      animation: rise .5s var(--spring);
+    }
+    .modal-head {
+      position: sticky; top: 0; z-index: 3;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px 10px 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgb(255 252 250 / .92);
+      backdrop-filter: blur(10px);
+    }
+    .modal-head .btn { min-height: 36px; box-shadow: none; background: rgb(255 255 255 / .8); }
+    .modal-head .btn:active { translate: 0 1px; }
+    .modal-grid { display: grid; grid-template-columns: 396px minmax(0, 1fr); }
+    .modal-media { display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+    .modal-photo { flex: 1 0 auto; }
+    .modal-photo > img { position: absolute; inset: 0; }
+    .modal-photo > img { padding: 14px 12px 8px; }
+    .fit-toggles {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      padding: 10px;
+      border-top: 1px solid var(--line);
+      background: #FBF8FC;
+    }
+    .fit-toggles .btn {
+      min-height: 44px; padding: 4px 6px;
+      border: 1px solid var(--line);
+      box-shadow: none;
+      background: #fff;
+      font-size: 13px;
+    }
+    .fit-toggles .btn:active { translate: none; background: var(--pants-soft); }
+    .fit-toggles .btn.active { background: var(--ink); color: #fff; }
+    .fit-toggles .btn:focus-visible { outline-offset: -2px; }
+    .modal-grid:has([data-fit="default"].active) #modalImg { animation: fit-a .35s var(--snap); }
+    .modal-grid:has([data-fit="penalty"].active) #modalImg { animation: fit-b .35s var(--snap); }
+    .modal-grid:has([data-fit="rest"].active) #modalImg { animation: fit-c .35s var(--snap); }
+
+    .modal-spec { min-width: 0; padding: 24px 26px 26px; }
+    .modal-spec .char-name { font-size: 34px; gap: 6px 10px; line-height: 1.2; }
+    .modal-spec .char-name span { font-size: 12px; letter-spacing: 0; }
+    .care-table { width: 100%; margin-top: 16px; border-collapse: collapse; border-block: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
+    .care-table th, .care-table td { padding: 8px 0; text-align: left; vertical-align: baseline; }
+    .care-table tr + tr > * { border-top: 1px dashed var(--stitch); }
+    .care-table th { width: 92px; font: 500 11px var(--font-mono); letter-spacing: 0.08em; color: var(--ink-3); }
+    .care-table td { font-weight: 600; letter-spacing: -0.015em; }
+    .care-icons { display: flex; gap: 14px; margin: 14px 0 20px; }
+    .care-icons svg { width: 26px; height: 26px; fill: none; stroke: var(--ink-2); stroke-width: 1.4; stroke-linejoin: round; }
+
+    /* SP-Talk */
+    .chat {
+      overflow: hidden;
+      border: 1px solid rgb(90 110 130 / .16);
+      border-radius: 20px;
+      background: #BACEE0;
+    }
+    .chat-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 14px;
+      font-weight: 700; font-size: 14px; letter-spacing: -0.02em;
+      background: #AEC4D8;
+    }
+    .chat-head::before {
+      content: ""; width: 8px; height: 8px; margin-left: 3px;
+      border: solid #3C4A58; border-width: 0 0 1.5px 1.5px; rotate: 45deg;
+    }
+    .chat-head::after {
+      content: ""; width: 15px; height: 11px;
+      background: linear-gradient(#3C4A58 0 0) 0 0 / 100% 1.5px, linear-gradient(#3C4A58 0 0) 0 50% / 100% 1.5px, linear-gradient(#3C4A58 0 0) 0 100% / 100% 1.5px;
+      background-repeat: no-repeat;
+    }
+    .chat-body { display: flex; flex-direction: column; gap: 14px; padding: 14px 14px 18px; }
+    .bubble-row { display: flex; align-items: flex-end; gap: 6px; animation: pop .4s var(--spring) both; }
+    .bubble-row:nth-child(1) { animation-delay: .12s; }
+    .bubble-row:nth-child(2) { animation-delay: .22s; }
+    .bubble-row:nth-child(3) { animation-delay: .32s; }
+    .bubble-row > div:has(> .bubble) { min-width: 0; max-width: 74%; }
+    .avatar {
+      align-self: flex-start; flex: none;
+      display: grid; place-items: center;
+      width: 38px; height: 38px; margin-right: 4px;
+      border-radius: 14px;
+      background: var(--ink); color: #fff;
+      font-size: 14px; font-weight: 700;
+    }
+    .bubble-row:nth-child(even) .avatar { background: #7E95AB; }
+    .who { margin-bottom: 4px; font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--ink-2); }
+    .bubble {
+      position: relative;
+      width: fit-content;
+      padding: 9px 12px;
+      border-radius: 4px 14px 14px;
+      background: #fff;
+      font-size: 15px; line-height: 1.5; letter-spacing: -0.015em;
+    }
+    .bubble-row.me { flex-direction: row-reverse; }
+    .bubble-row.me .bubble { background: #FEE500; border-radius: 14px 4px 14px 14px; }
+    .meta-col {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      flex: none;
+      font-size: 11px; line-height: 1.3; color: #41505E; white-space: nowrap;
+    }
+    .bubble-row.me .meta-col { align-items: flex-end; }
+    .unread {
+      min-width: 15px; padding: 0 4px; border-radius: 8px;
+      background: #FEE500; color: var(--ink);
+      font-size: 10px; font-weight: 700; line-height: 15px; text-align: center;
+    }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 28px; z-index: 140;
+      translate: -50% 0;
+      width: max-content; max-width: calc(100% - 32px);
+      padding: 12px 18px;
+      border-radius: var(--pill);
+      background: rgb(44 39 51 / .92); color: #fff;
+      box-shadow: 0 10px 24px rgb(44 39 51 / .2);
+      font-size: 14px; font-weight: 700; letter-spacing: -0.01em;
+      animation: pop .4s var(--spring);
+    }
+
+    /* ---------- hover (pointer devices only) ---------- */
+    @media (hover: hover) {
+      .btn:not(:active, :disabled):hover { translate: 0 -2px; box-shadow: var(--shadow-up); }
+      .btn-skirt:not(:active, :disabled):hover { box-shadow: 0 1px 0 rgb(255 255 255 / .4) inset, 0 12px 22px rgb(122 90 240 / .34); }
+      .btn-pants:not(:active, :disabled):hover { box-shadow: 0 1px 0 rgb(255 255 255 / .22) inset, 0 12px 22px rgb(60 55 68 / .28); }
+      .btn-lime:not(:active, :disabled):hover, .intro-start.ready:not(:active):hover { box-shadow: 0 1px 0 rgb(255 255 255 / .75) inset, 0 12px 22px rgb(168 206 72 / .38); }
+      .choice-row .btn:not(:disabled):hover svg { rotate: -12deg; }
+      #sfxToggle:hover, .modal-head .btn:hover, .fit-toggles .btn:hover, .tabs [data-filter]:hover { translate: none !important; box-shadow: none !important; }
+      #sfxToggle:hover, .modal-head .btn:hover { background: var(--skirt-soft); color: var(--skirt-deep); }
+      .fit-toggles .btn:not(.active):hover, .tabs [data-filter]:not(.active):hover { background: var(--skirt-soft); }
+      .skip-link:hover { color: var(--ink); }
+      .sku-card:not(.locked, :active):hover { translate: 0 -4px; box-shadow: var(--shadow-up); }
+      .sku-card:not(.locked):hover .img-frame img { scale: 1.04; }
+    }
+    .sku-card:not(.locked):active { translate: 0 1px; box-shadow: var(--shadow); }
+
+    /* ---------- motion ---------- */
+    @keyframes live { 50% { opacity: .35; } }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes glitch { 20% { translate: -2px 1px; } 40% { translate: 2px -1px; } 60% { translate: -1px 0; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+    @keyframes pop { from { opacity: 0; transform: scale(.9); } }
+    @keyframes develop { from { filter: brightness(0) opacity(.12); transform: scale(.97); } }
+    @keyframes sweep { to { top: 100%; } }
+    @keyframes fit-a { from { opacity: 0; transform: translateY(10px); } }
+    @keyframes fit-b { from { opacity: 0; transform: translateY(10px); } }
+    @keyframes fit-c { from { opacity: 0; transform: translateY(10px); } }
+    @keyframes stamp {
+      0% { opacity: 0; transform: scale(2.2); animation-timing-function: cubic-bezier(.6, 0, .9, .4); }
+      16% { opacity: 1; transform: scale(.94); }
+      26% { transform: scale(1.03); }
+      34%, 84% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1); }
+    }
+    @keyframes ring { from { opacity: .9; } to { opacity: 0; transform: scale(1.18, 1.35); } }
+    @keyframes shake {
+      15% { transform: translateX(-7px); }
+      35% { transform: translateX(6px); }
+      55% { transform: translateX(-4px); }
+      75% { transform: translateX(3px); }
+    }
+
+    /* ---------- smaller screens ---------- */
+    @media (max-width: 1080px) {
+      .sku-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+      .modal-grid { grid-template-columns: 340px minmax(0, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .topbar { padding: 0 14px; }
+      #sfxToggle { min-height: 40px; }
+      .stage { padding: 14px 14px 32px; }
+
+      .intro { padding: calc(var(--topbar) + 14px) 14px 18px; }
+      .intro-panel { grid-template-columns: 1fr; max-width: 440px; border-radius: 24px; }
+      .intro-copy::after { display: none; }
+      .goddess-stage { width: 100%; max-height: max(260px, 100svh - 330px); }
+      .goddess-stage img { object-position: 50% 0; }
+      .intro-copy { padding: 14px 16px 18px; }
+      .intro-kicker { padding-bottom: 12px; }
+      .goddess-line { min-height: 2.5em; margin-block: 14px 16px; font-size: 32px; }
+      .intro-start { min-height: 58px; font-size: 18px; }
+
+      #gameStage { max-width: 480px; padding-top: 6px; }
+      .skip-link { margin-bottom: 0; padding: 8px 0; }
+      .game-head { gap: 12px; margin-bottom: 12px; }
+      .slot-top { padding: 8px 12px; }
+      .slot-top .mono { letter-spacing: 0.02em; white-space: nowrap; }
+      .game-body { grid-template-columns: 1fr; }
+      .game-body .look-frame {
+        aspect-ratio: auto;
+        height: clamp(220px, 100svh - 484px, 460px);
+        border-right: 0; border-bottom: 1px solid var(--line);
+        border-radius: 0;
+      }
+      .game-body .look-frame > img { padding: 10px 8px 6px; }
+      .game-copy { padding: 12px 14px 16px; }
+      .name-slot { --slot: 40px; margin-top: 2px; }
+      .name-slot h2, .reel-item { font-size: 28px; }
+      .game-copy .sub { margin-top: 0; font-size: 14px; }
+      .hint-card { margin: 8px 0 10px; padding: 10px 12px; }
+      .hint-card p { margin-top: 2px; font-size: 15px; line-height: 1.6; min-height: 3.2em; }
+      .game-copy > .barcode { display: none; }
+      /* short phones: answers stay reachable without scrolling */
+      .choice-row {
+        position: sticky; bottom: 0; z-index: 4;
+        gap: 10px;
+        margin: 0 -14px -16px; padding: 10px 14px 16px;
+        border-radius: 0 0 27px 27px;
+        background: linear-gradient(180deg, rgb(255 252 250 / .72), var(--card) 28%);
+      }
+      .choice-row .btn { min-height: 56px; font-size: 18px; }
+
+      .archive-hero { margin: 8px 0 18px; }
+      .archive-hero .barcode { display: none; }
+      .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .tabs .btn { min-height: 46px; padding-inline: 4px; }
+      #replayBtn { grid-column: 1 / -1; margin: 0; }
+      .sku-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .sku-top { padding: 8px 8px; }
+      .sku-card:not(.locked) .sku-top .mono { letter-spacing: 0; }
+      .sku-body { padding: 12px 10px; }
+
+      .modal { padding: 0; place-items: end stretch; }
+      .modal-sheet {
+        width: 100%; max-height: calc(100dvh - 16px);
+        border-width: 1px 0 0;
+        border-radius: 24px 24px 0 0;
+        box-shadow: none;
+      }
+      .modal-head .btn { min-height: 42px; }
+      .modal-grid { grid-template-columns: 1fr; }
+      .modal-media { border-right: 0; border-bottom: 1px solid var(--line); }
+      .modal-photo { aspect-ratio: auto; height: min(56svh, 480px); }
+      .modal-spec { padding: 20px 16px 28px; }
+      .modal-spec .char-name { font-size: 30px; }
+    }
+    @media (max-width: 400px) {
+      .sku-top .sticker { font-size: 8px; padding: 3px 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img id="brandLogo" alt="SKILLS-PANTS 로고" />
+      <div class="brand-fallback" id="brandFallback">SP</div>
+      <div class="brand-copy">
+        <strong>SKILLS-PANTS</strong>
+        <span>치마바지 내전 · 공식 아카이브</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-sm" id="sfxToggle" type="button" aria-pressed="true">SFX ON</button>
+    </div>
+  </header>
+
+  <!-- Phase 1 -->
+  <section class="intro" id="intro" aria-label="여신 강림">
+    <div class="intro-scan" aria-hidden="true"></div>
+    <div class="intro-panel">
+      <div class="goddess-stage">
+        <img id="goddessImg" alt="치마바지 여신" />
+        <div class="goddess-fallback" id="goddessFallback">
+          <div class="goddess-sil" aria-hidden="true">
+            <div class="bun"></div>
+            <div class="hair"></div>
+            <div class="face"></div>
+            <div class="sleeve-l"></div>
+            <div class="sleeve-r"></div>
+            <div class="body"></div>
+            <div class="pants"></div>
+            <div class="cup"></div>
+            <div class="popcorn"></div>
+          </div>
+          <span class="img-tag">IMG: 여신</span>
+        </div>
+      </div>
+      <div class="intro-copy">
+        <div class="intro-kicker">
+          <span class="mono">GODDESS FEED · LIVE</span>
+          <span class="sticker sticker-lime">DOPAMINE ONLY</span>
+        </div>
+        <p class="goddess-line" id="goddessLine"><span class="caret"></span></p>
+        <button class="btn intro-start" id="startBtn" type="button">판별기 돌리기 START</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phase 2 -->
+  <main class="stage" id="gameStage">
+    <button class="skip-link" id="skipBtn" type="button">재미없게 스포 당하기</button>
+    <div class="game-head">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressText">해금 완료: 0 / 10명</span>
+          <span class="mono" id="roundText">ROUND 01</span>
+        </div>
+        <div class="progress-bar" aria-hidden="true"><span id="progressFill"></span></div>
+      </div>
+      <div class="combo-badge" id="comboBadge">COMBO 0</div>
+    </div>
+
+    <section class="slot-machine" id="slotMachine">
+      <div class="slot-top">
+        <span class="mono">SKIRT-OR-PANTS IDENTIFIER</span>
+      </div>
+      <div class="game-body">
+        <div class="look-frame" id="gameLook">
+          <img id="gameImg" alt="" />
+          <div class="look-fallback" id="gameFallback"></div>
+          <p class="react-line" id="reactLine" aria-live="polite"></p>
+        </div>
+        <div class="game-copy">
+          <p class="mono sku-meta" id="gameSku">SKU-?? · ????</p>
+          <div class="name-slot">
+            <h2 id="gameName">???</h2>
+            <div class="reel-window" aria-hidden="true">
+              <div class="reel-track" id="reelTrack"></div>
+            </div>
+          </div>
+          <p class="sub" id="gameSilhouette">실루엣 스캔 중...</p>
+          <div class="hint-card">
+            <span class="mono">CARE HINT</span>
+            <p id="gameHint">하의 핏 판독 중.</p>
+          </div>
+          <div class="barcode" aria-hidden="true"></div>
+          <div class="choice-row">
+            <button class="btn btn-skirt" id="pickSkirt" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v3l4.5 12.5h-17L8 7zM8 7h8M10.5 10 9 19.5M13.5 10l1.5 9.5"/></svg>치마파</button>
+            <button class="btn btn-pants" id="pickPants" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10l2 17h-5.5L12 10l-1.5 10.5H5zM6.6 7h10.8"/></svg>바지파</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Phase 3 -->
+  <main class="stage" id="archiveStage">
+    <div class="complete-banner hidden" id="completeBanner">여신: 오 전원 해금? 오늘은 팝콘 두 봉지다!</div>
+    <div class="archive-hero">
+      <div>
+        <h1>스펙 아카이브</h1>
+        <p>맞춘 캐릭터만 케어라벨이 공개됩니다. 나머지는 모자이크 처리됩니다.</p>
+      </div>
+      <div class="barcode" aria-hidden="true"></div>
+    </div>
+    <div class="tabs">
+      <button class="btn btn-sm active" data-filter="all" type="button">전체 (10)</button>
+      <button class="btn btn-sm" data-filter="skirt" type="button">치마파 (5)</button>
+      <button class="btn btn-sm" data-filter="pants" type="button">바지파 (5)</button>
+      <button class="btn btn-sm btn-lime" id="replayBtn" type="button">판별기 다시하기</button>
+    </div>
+    <div class="sku-grid" id="skuGrid"></div>
+  </main>
+
+  <div class="flash-stamp hidden" id="stampFx"><div class="stamp">UNLOCKED!</div></div>
+  <div class="warn-pop hidden" id="warnPop">
+    <div class="warn-card">
+      <h3 id="warnTitle">오답</h3>
+      <p id="warnText"></p>
+      <button class="btn" id="warnClose" type="button">다시 볼게</button>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="charModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <span class="mono" id="modalSku">SKU</span>
+        <button class="btn btn-sm" id="modalClose" type="button">닫기</button>
+      </div>
+      <div class="modal-grid">
+        <div class="modal-media">
+          <div class="look-frame modal-photo" id="modalLook">
+            <img id="modalImg" alt="" />
+            <div class="look-fallback" id="modalFallback"></div>
+          </div>
+          <div class="fit-toggles">
+            <button class="btn active" data-fit="default" type="button">정상 핏</button>
+            <button class="btn" data-fit="penalty" type="button">패널티 핏</button>
+            <button class="btn" data-fit="rest" type="button">휴식(무방비)</button>
+          </div>
+        </div>
+        <div class="modal-spec">
+          <h2 id="modalName" class="char-name"></h2>
+          <table class="care-table" id="careTable"></table>
+          <div class="care-icons" aria-hidden="true">
+            <svg viewBox="0 0 28 28"><path d="M3 8l3 14h16l3-14M3.5 10.5q3-2.5 5.5 0t5.5 0 5.5 0 4.5 0"/></svg>
+            <svg viewBox="0 0 28 28"><path d="M14 5l10 18H4zM8 9l12 12M20 9L8 21"/></svg>
+            <svg viewBox="0 0 28 28"><path d="M4 21h21l-2.5-11H10M4 21q1-6 8-6h11.5"/></svg>
+            <svg viewBox="0 0 28 28"><path d="M4 4h20v20H4z"/><circle cx="14" cy="14" r="7.5"/></svg>
+            <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"/><path d="M6 26h16"/></svg>
+          </div>
+          <div class="chat">
+            <div class="chat-head">SP-Talk · 찌라시 백업</div>
+            <div class="chat-body" id="chatBody"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script>
+    /* ============================================================
+       IMAGE PATHS — 파일만 갈아끼우면 됨. 없으면 CSS 플레이스홀더.
+       ============================================================ */
+    const IMAGE_PATHS = {
+      logo: "assets/logo/skills-pants-logo.png",
+      goddessIdle: "assets/goddess_idle.png",
+      goddessAdvent: "assets/goddess_advent.png",
+      // 업로드 파일명과 내부 id가 다른 칸만 여기서 맞춘다.
+      fileId: {
+        kim_sanyeong: "kim_sanyoung",
+        lee_songgyeong: "lee_songkyung",
+        jeong_yuwol: "jung_yuwol"
+      },
+      character: (id, fit) => {
+        const fileId = IMAGE_PATHS.fileId[id] || id;
+        return `assets/standing/${fit}/${fileId}_${fit}.png`;
+      }
+    };
+
+    /* ============================================================
+       CHARACTER DATA
+       프로필(나이/키/직업/버릇)은 세계관 원문 기준.
+       판별기 힌트·대사·SP-Talk·찌라시는 사이트 스키마 원문.
+       수정할 칸은 각 객체 상단 주석을 보면 됨.
+       ============================================================ */
+    const CHARACTERS = [
+      {
+        id: "seo_taein",
+        sku: "SKU-01",
+        name: "서태인",
+        faction: "skirt",
+        hidden: false,
+        // 프로필 수정 칸
+        age: 38,                 // 세계관 원문. 스키마 레퍼런스 카드의 31세는 디자인 예시.
+        height: "171cm",
+        job: "대기업 홍보팀 이사", // 사이트 스키마 키워드: 대기업 마케팅 팀장
+        tell: "거짓말하거나 속으로 빡칠 때 시계 용두를 엄지로 돌림",
+        keywords: "7cm 스틸레토 힐 / 시계 용두",
+        hint: "칼주름이 잡힌 고급 슬랙스처럼 보이지만, 한 걸음만 내디뎌도 밑단이 우아하게 찰랑거리네~",
+        silhouette: "직각 어깨가 자랑. 차콜 플리츠 스커트팬츠에 7cm 스틸레토 힐을 신고 있다.",
+        wrongQuote: "눈이 장식이신가요? 실루엣 구분도 못 하면서 끼어들지 마십시오.",
+        rightQuote: "당연한 결과입니다. 안목은 괜찮으시네요.",
+        spTalk: "확인했습니다. 수준 낮은 도발은 삼가세요.",
+        gossip: [
+          { from: "김산들", text: "서태인어디냐", time: "오전 1:12", unread: 1 },
+          { from: "익명", text: "힐 부러지면 진짜 볼만할 듯 ㅋㅋ", time: "오후 11:40", unread: 1 }
+        ],
+        look: { cloth: "#3F3F46", accent: "#F5F0E6", hair: "#6B5344" }
+      },
+      {
+        id: "yang_moran",
+        sku: "SKU-02",
+        name: "양모란",
+        faction: "skirt",
+        hidden: false,
+        age: 22,
+        height: "164cm",
+        job: "현대무용과 휴학생",
+        tell: "탐색하거나 도망칠 각을 잴 때 발끝으로 바닥을 박자 맞춰 톡톡",
+        keywords: "발레 플랫 · 발목 테이핑",
+        hint: "걸을 때마다 하늘거리는 쉬폰 소재. 이걸 깔고 그냥 바닥에 눕고 싶어 함.",
+        silhouette: "밀크티를 담은 장발과 연보라색 스커트, 발레 플랫으로 편안한 코디.",
+        wrongQuote: "아... 거기 바지 아닌데? 눈 좀 비비고 다시 봐요.",
+        rightQuote: "오 맞췄네. 그럼 나 이제 좀 누워도 되나?",
+        spTalk: "아 바람 너무 부는데 눕고 싶다",
+        gossip: [
+          { from: "강도연", text: "쟤는 싸우다 말고 왜 자꾸 바닥에 드러눕냐", time: "오후 4:03", unread: 1 },
+          { from: "익명", text: "벌칙으로 스키니진 걸리면 스턴먹을듯", time: "오후 9:18", unread: 1 }
+        ],
+        look: { cloth: "#C4B5FD", accent: "#F5E6C8", hair: "#D6C2A8" }
+      },
+      {
+        id: "ha_dalmi",
+        sku: "SKU-03",
+        name: "하달미",
+        faction: "skirt",
+        hidden: false,
+        age: 29,
+        height: "167cm",
+        job: "타로 마스터 겸 빈티지샵 사장",
+        tell: "진짜 먹잇감을 포착하면 은반지를 빙글빙글 돌리며 웃음기를 뺌",
+        keywords: "성수·연남 반지하 / 은반지",
+        hint: "화려한 자수 주름 밑단. 흔들리는 실밥에 홀리면 지갑과 멘탈이 둘 다 털릴지도.",
+        silhouette: "와인색 히피펌과 철릭 치마바지, 통굽 워커로 찍어 준다!",
+        wrongQuote: "어라, 틀렸네? 타로 한 장 더 뽑고 오실래요~?",
+        rightQuote: "오호, 눈썰미가 꽤 있으시네! 복채는 깎아줄게요~ 🤭",
+        spTalk: "누구 지금 스키니진 각인데",
+        gossip: [
+          { from: "정유월", text: "또 영업하러 오시면 수첩에 적겠습니다.", time: "오후 2:27", unread: 1 },
+          { from: "공략집", text: "은반지 돌리면 튈 준비 해라", time: "오전 12:51", unread: 1 }
+        ],
+        look: { cloth: "#1E3A5F", accent: "#7F1D1D", hair: "#6B2148" }
+      },
+      {
+        id: "go_ahye",
+        sku: "SKU-04",
+        name: "고아혜",
+        faction: "skirt",
+        hidden: false,
+        age: 25,
+        height: "159cm",
+        job: "편의점 야간 알바 겸 취준생",
+        tell: "계략을 다 짰을 때 후드 속 폐기 삼각김밥 비닐을 바스락",
+        keywords: "회색 후드 + 삼선 슬리퍼",
+        hint: "회색 후드 밑으로 축 처진 펑퍼짐한 스커트팬츠. 본인조차 치마인지 바지인지 알 바 아니다.",
+        silhouette: "삐죽삐죽한 흑발 숏컷에 보풀 일어난 하의, 삼선 슬리퍼.",
+        wrongQuote: "... 그걸 왜 바지라고 하세요... 정정하기 귀찮게...",
+        rightQuote: "맞아요... 이제 저 빠질게요.",
+        spTalk: "아 쫌 그냥 다 하... 내보내주세요 (제발)",
+        gossip: [
+          { from: "백사나", text: "새벽 4시 이후로는 전원 OFF 모드라던데", time: "오전 4:02", unread: 1 },
+          { from: "익명", text: "폐기 삼각김밥 건드리지 않기로 약속", time: "오전 3:33", unread: 1 }
+        ],
+        look: { cloth: "#27272A", accent: "#A1A1AA", hair: "#18181B" }
+      },
+      {
+        id: "kim_sanyeong",
+        sku: "SKU-05",
+        name: "김산영",
+        faction: "skirt",
+        hidden: true,
+        age: 41,
+        height: "172cm",
+        job: "대형 로펌 에이스 변호사",
+        tell: "함정에 걸리기 직전, 흘러내린 옆머리를 귀 뒤로 넘기며 목선을 드러냄",
+        keywords: "여유로운 반말 / 옆머리",
+        hint: "고급스러운 정장 실루엣. 왼손을 슬쩍 숨긴 채 나른하게 웃고 있는 얼굴.",
+        silhouette: "로우 포니테일에, 버건디 실크 셔츠, 랩 치마바지가 팔락인다.",
+        wrongQuote: "재미있는 오판이네. 법정에서도 그렇게 자신 있게 틀릴 생각인가?",
+        rightQuote: "나쁘지 않은 눈썰미야! 마음에 들었어.",
+        spTalk: "어디까지 버티나 계속해 봐.",
+        gossip: [
+          { from: "서태인", text: "같은 편이라 다행이지, 상대였으면 끔찍했겠군요.", time: "오후 6:14", unread: 1 },
+          { from: "익명", text: "여신이 밸패로 푼 히든 보스라는 소문이 있음", time: "오후 8:08", unread: 1 }
+        ],
+        look: { cloth: "#111827", accent: "#9F1239", hair: "#0A0A0A" }
+      },
+      {
+        id: "kang_doyeon",
+        sku: "SKU-06",
+        name: "강도연",
+        faction: "pants",
+        hidden: false,
+        age: 26,
+        height: "169cm",
+        job: "바이크 정비공",
+        tell: "가둘 지형을 계산할 때 10mm 스패너를 손가락 사이로 돌림",
+        keywords: "문래동 정비소 / 쇠 냄새",
+        hint: "엔진오일 얼룩이 묻은 튼튼한 통바지. 치마라고 부르는 순간 10mm 스패너 날아옴.",
+        silhouette: "버건디 울프컷, 찢어진 데님 스커트팬츠 위로 공구 벨트.",
+        wrongQuote: "야 이게 어디를 봐서 치마냐고!! 눈깔 삐었나.",
+        rightQuote: "그래, 딱 봐도 바지잖아! 좀 아네.",
+        spTalk: "ㅋㅋㅋㅋ 아 진짜 웃기네 나와라 당장",
+        gossip: [
+          { from: "이송경", text: "선배님 정비소 콘크리트 진짜 튼튼합니다!", time: "오후 1:11", unread: 1 },
+          { from: "익명", text: "펜슬스커트 당첨되면 바이크 못 타서 울지도", time: "오후 7:45", unread: 1 }
+        ],
+        look: { cloth: "#1D4ED8", accent: "#9F1239", hair: "#18181B" }
+      },
+      {
+        id: "baek_sana",
+        sku: "SKU-07",
+        name: "백사나",
+        faction: "pants",
+        hidden: false,
+        age: 33,
+        height: "165cm",
+        job: "방송국 예능 PD",
+        tell: "대박 그림이 나올 것 같으면 머리에 꽂은 볼펜을 뽑아 딸깍",
+        keywords: "당고머리 볼펜 / 상암동 광장",
+        hint: "편집실 의자에서 양반다리 하기 딱 좋은 활동성 100% 핏!",
+        silhouette: "카키색으로 물들인 거지존 헤어와 버뮤다 카고 스커트팬츠, 스포츠 샌들.",
+        wrongQuote: "스톱. 방금 오답은 나 장사 접으란 거지. 편집해야겠네.",
+        rightQuote: "오케이 컷! 이대로 분량 좀 뽑자.",
+        spTalk: "컷 / 무슨 재미없는 대사를 / 이 녹음본 누구야?",
+        gossip: [
+          { from: "고아혜", text: "몬X터를 대체 하루에 몇 캔씩이나 마시는 거지...", time: "오전 5:20", unread: 1 },
+          { from: "익명", text: "수첩에 이름 오르면 너 납치되는 거야", time: "오후 10:02", unread: 1 }
+        ],
+        look: { cloth: "#3F4F3A", accent: "#A3A38A", hair: "#6B7280" }
+      },
+      {
+        id: "lee_songgyeong",
+        sku: "SKU-08",
+        name: "이송경",
+        faction: "pants",
+        hidden: false,
+        age: 21,
+        height: "176cm",
+        job: "체대 태권도부 주장",
+        tell: "쿨타임 3초 남았을 때 오른발 뒤꿈치를 살짝 듦",
+        keywords: "느낌표 도배 / 오른발 뒤꿈치",
+        hint: "금방이라도 돌려차기를 꽂을 수 있을 것 같은 넓고 스포티한 밑단이다.",
+        silhouette: "밤색 하이 포니테일에 져지 치마바지, 런닝화.",
+        wrongQuote: "선배님, 저 치마파 아닙니다? 엄청 서운합니다!",
+        rightQuote: "역시 선배님. 정확하십니다!",
+        spTalk: "저 지금 도착했습니다!!",
+        gossip: [
+          { from: "강도연", text: "기합 소리가 문래동 골목을 다 울리네", time: "오후 5:55", unread: 1 },
+          { from: "대학 동기", text: "쟤 엽떡 못 먹는다는 거 진짜임?", time: "오후 12:12", unread: 1 }
+        ],
+        look: { cloth: "#1E3A8A", accent: "#FDE68A", hair: "#A16207" }
+      },
+      {
+        id: "jeong_yuwol",
+        sku: "SKU-09",
+        name: "정유월",
+        faction: "pants",
+        hidden: false,
+        age: 32,
+        height: "172cm",
+        job: "오케스트라 첼리스트",
+        tell: "살벌하게 화나면 왼손 굳은살 손가락으로 허공에 현을 짚듯 까딱",
+        keywords: "검은 수첩 / 허공에 현 짚기",
+        hint: "겉보기엔 우아한 드레스 같아 보여도, '드레스'라고 부르는 순간 사망할지 모른다",
+        silhouette: "허리까지 내려오는 장발과 초―와이드 블랙 시폰, 메리제인 굽을 두들기면?",
+        wrongQuote: "치마라고 하셨습니까? …이름이 어떻게 되시죠?",
+        rightQuote: "정확히 보셨군요. 이건 연주용 바지입니다.",
+        spTalk: "연주회에서 드레스를 입어야 하는 시스템이 잘못된 거란 말입니다",
+        gossip: [
+          { from: "하달미", text: "와 쟤는 펜슬스커트 걸리면 진짜 다 찢어버릴 기세", time: "오후 3:39", unread: 1 },
+          { from: "익명", text: "데스노트 첫 장에 치마바지여신 ㅋㅋㅋㅋ", time: "오전 9:09", unread: 1 }
+        ],
+        look: { cloth: "#09090B", accent: "#44403C", hair: "#0C0A09" }
+      },
+      {
+        id: "kim_sandeul",
+        sku: "SKU-10",
+        name: "김산들",
+        alias: "eye2we",
+        faction: "pants",
+        hidden: true,
+        age: 28,
+        height: "162cm",
+        job: "언더그라운드 힙합 프로듀서",
+        tell: "비트 올리기 직전 헤드폰 한쪽을 귀에 걸치며 삐딱하게 턱을 듦",
+        keywords: "유선 헤드폰 / 띄어쓰기 무시",
+        hint: "중성적 스트릿 무드. 정체불명의 비트 소리와 함께 삐딱하게 서 있는 모습은 아무래도…",
+        silhouette: "애쉬 실버로 염색한 리프컷과 오버핏 카고 팬츠스커트. 비니가 귀엽다.",
+        wrongQuote: "눈없냐? 서치좀해봐 진짜",
+        rightQuote: "ㅇㅇ맞음. 이제말걸지마",
+        spTalk: "여기보지말고 캐플뮤직에 / 아이튜이검색ㄱㄱ",
+        gossip: [
+          { from: "백사나", text: "분량 뽑기 제일 좋은 히든 카드인데 말더럽게안듣네", time: "오후 11:11", unread: 1 },
+          { from: "익명", text: "쟤는 돈도 잘 벌면서 작업실이 왜 지하에 있는 거야?", time: "오전 2:02", unread: 1 }
+        ],
+        look: { cloth: "#18181B", accent: "#D4D4D8", hair: "#E4E4E7" }
+      }
+    ];
+
+    const STORAGE_UNLOCK = "skills-pants-unlocked";
+    const STORAGE_SFX = "skills-pants-sfx";
+    const GODDESS_LINE = "흠... 심심하넹... 재미있는 거 해 볼까?!";
+
+    const state = {
+      unlocked: new Set(JSON.parse(localStorage.getItem(STORAGE_UNLOCK) || "[]")),
+      sfx: localStorage.getItem(STORAGE_SFX) !== "off",
+      combo: 0,
+      queue: [],
+      current: null,
+      busy: false,
+      replayAll: false,
+      filter: "all",
+      modalChar: null,
+      fit: "default",
+      audio: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function saveUnlocks() {
+      localStorage.setItem(STORAGE_UNLOCK, JSON.stringify([...state.unlocked]));
+    }
+
+    function factionLabel(faction) {
+      return faction === "skirt" ? "치마파" : "바지파";
+    }
+
+    function displayName(char) {
+      return char.alias ? `${char.name} (${char.alias})` : char.name;
+    }
+
+    /* ---------- audio ---------- */
+    function ensureAudio() {
+      if (!state.audio) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) state.audio = new Ctx();
+      }
+      if (state.audio && state.audio.state === "suspended") state.audio.resume();
+      return state.audio;
+    }
+
+    function beep({ freq = 440, dur = 0.08, type = "square", gain = 0.05, slide = 0 }) {
+      if (!state.sfx) return;
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const amp = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      if (slide) osc.frequency.exponentialRampToValueAtTime(Math.max(40, freq + slide), ctx.currentTime + dur);
+      amp.gain.setValueAtTime(gain, ctx.currentTime);
+      amp.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+      osc.connect(amp).connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + dur + 0.02);
+    }
+
+    const sfx = {
+      click() { beep({ freq: 620, dur: 0.05, gain: 0.04 }); },
+      tick(i) { beep({ freq: 280 + (i % 7) * 40, dur: 0.04, type: "square", gain: 0.035 }); },
+      roulette() {
+        let i = 0;
+        const id = setInterval(() => {
+          sfx.tick(i++);
+          if (i > 16) clearInterval(id);
+        }, 70);
+      },
+      correct() {
+        beep({ freq: 523, dur: 0.09, type: "triangle", gain: 0.06 });
+        setTimeout(() => beep({ freq: 659, dur: 0.09, type: "triangle", gain: 0.06 }), 80);
+        setTimeout(() => beep({ freq: 784, dur: 0.16, type: "triangle", gain: 0.07 }), 160);
+      },
+      wrong() {
+        beep({ freq: 180, dur: 0.18, type: "sawtooth", gain: 0.06, slide: -80 });
+        setTimeout(() => beep({ freq: 140, dur: 0.28, type: "square", gain: 0.05 }), 120);
+      },
+      start() {
+        [392, 494, 587, 784, 988].forEach((f, i) => {
+          setTimeout(() => beep({ freq: f, dur: 0.09, type: "square", gain: 0.045 }), i * 70);
+        });
+      }
+    };
+
+    function syncSfxButton() {
+      const btn = $("sfxToggle");
+      btn.textContent = state.sfx ? "SFX ON" : "SFX OFF";
+      btn.setAttribute("aria-pressed", String(state.sfx));
+    }
+
+    /* ---------- images / placeholders ---------- */
+    function lookbookSVG(char, fit, mystery = false) {
+      const cloth = mystery
+        ? "#71717A"
+        : fit === "penalty"
+          ? (char.faction === "skirt" ? "#1D4ED8" : "#FB7185")
+          : fit === "rest" ? "#A1A1AA" : char.look.cloth;
+      const hair = mystery ? "#3F3F46" : char.look.hair;
+      const skinny = !mystery && fit === "penalty" && char.faction === "skirt";
+      const pencil = !mystery && fit === "penalty" && char.faction === "pants";
+      const hem = pencil ? 168 : 198;
+      const left = skinny ? 90 : pencil ? 94 : 74;
+      const right = skinny ? 110 : pencil ? 106 : 126;
+      const hairLong = !mystery && ["yang_moran", "jeong_yuwol", "ha_dalmi"].includes(char.id);
+      const bg = mystery ? "#F4F4F5" : (char.faction === "skirt" ? "#EDE9FE" : "#E4E4E7");
+      return `
+        <svg viewBox="0 0 200 250" role="img" aria-label="${mystery ? "미확인 실루엣" : char.name + " 룩북 플레이스홀더"}">
+          <rect width="200" height="250" fill="${bg}"/>
+          <rect x="14" y="14" width="172" height="222" fill="#FFFcf7" stroke="#18181B" stroke-width="2"/>
+          <text x="100" y="32" text-anchor="middle" font-size="9" font-family="Space Mono, monospace" fill="#18181B">${mystery ? "SCANNING" : fit === "penalty" ? "PENALTY FIT" : fit === "rest" ? "OFF DUTY" : "LOOK 01"}</text>
+          ${hairLong ? `<path d="M68 78c0-28 14-46 32-46s32 18 32 46v38H68z" fill="${hair}"/>` : `<ellipse cx="100" cy="62" rx="26" ry="28" fill="${hair}"/>`}
+          <ellipse cx="100" cy="68" rx="16" ry="18" fill="#F3E6D4"/>
+          <path d="M78 92c8-8 36-8 44 0l8 34H70z" fill="${mystery ? "#A1A1AA" : char.look.accent}" stroke="#18181B" stroke-width="2"/>
+          <path d="M72 124 L${left} ${hem} L${right} ${hem} L128 124 Z" fill="${cloth}" stroke="#18181B" stroke-width="2.5"/>
+          <path d="M100 128 L100 ${hem - 4}" stroke="#18181B" stroke-width="1.4" opacity=".35"/>
+          <rect x="86" y="${hem}" width="10" height="20" fill="#18181B"/>
+          <rect x="104" y="${hem}" width="10" height="20" fill="#18181B"/>
+        </svg>`;
+    }
+
+    function fillFallback(el, char, fit, slotLabel, mystery = false) {
+      const fitLabel = fit === "penalty" ? "패널티 핏" : fit === "rest" ? "휴식(무방비)" : "#1 기본";
+      el.innerHTML = `
+        <span class="mono">IMG SLOT: ${slotLabel || fitLabel}</span>
+        <div class="lookbook-figure">${lookbookSVG(char, fit, mystery)}</div>
+        <strong>${mystery ? "실루엣 스캔" : displayName(char)}</strong>
+      `;
+    }
+
+    function bindImage(img, fallback, src, onFail) {
+      fallback.classList.remove("show");
+      img.classList.remove("hidden");
+      img.onload = () => {
+        img.classList.remove("hidden");
+        fallback.classList.remove("show");
+      };
+      img.onerror = () => {
+        img.classList.add("hidden");
+        fallback.classList.add("show");
+        if (onFail) onFail();
+      };
+      img.src = src;
+      if (img.complete && img.naturalWidth === 0) img.onerror();
+    }
+
+    function bindGoddessImage() {
+      const img = $("goddessImg");
+      const fallback = $("goddessFallback");
+      img.onload = () => {
+        img.classList.remove("hidden");
+        fallback.classList.remove("show");
+      };
+      img.onerror = () => {
+        if (img.dataset.triedIdle !== "1") {
+          img.dataset.triedIdle = "1";
+          img.src = IMAGE_PATHS.goddessIdle;
+          return;
+        }
+        img.classList.add("hidden");
+        fallback.classList.add("show");
+      };
+      img.src = IMAGE_PATHS.goddessAdvent;
+    }
+
+    function bindStaticImage(img, fallbackEl, src) {
+      img.onerror = () => {
+        img.classList.add("hidden");
+        if (fallbackEl) {
+          fallbackEl.classList.add("show");
+          fallbackEl.style.display = fallbackEl.id === "brandFallback" ? "grid" : "";
+        }
+      };
+      img.onload = () => {
+        img.classList.remove("hidden");
+        if (fallbackEl) fallbackEl.classList.remove("show");
+      };
+      img.src = src;
+    }
+
+    /* ---------- intro ---------- */
+    function typeGoddess() {
+      const line = $("goddessLine");
+      let i = 0;
+      line.innerHTML = `<span class="caret"></span>`;
+      const timer = setInterval(() => {
+        i += 1;
+        line.innerHTML = `${GODDESS_LINE.slice(0, i)}<span class="caret"></span>`;
+        if (i >= GODDESS_LINE.length) {
+          clearInterval(timer);
+          $("startBtn").classList.add("ready");
+        }
+      }, 55);
+    }
+
+    function enterGame() {
+      $("intro").classList.add("hidden");
+      $("archiveStage").classList.remove("active");
+      $("gameStage").classList.add("active");
+      startRound(true);
+    }
+
+    function enterArchive() {
+      $("intro").classList.add("hidden");
+      $("gameStage").classList.remove("active");
+      $("archiveStage").classList.add("active");
+      renderArchive();
+    }
+
+    /* ---------- game ---------- */
+    function shuffle(list) {
+      const arr = [...list];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function remainingChars() {
+      return CHARACTERS.filter((c) => !state.unlocked.has(c.id));
+    }
+
+    function playPool() {
+      return state.replayAll ? [...CHARACTERS] : remainingChars();
+    }
+
+    function updateProgress() {
+      const n = state.unlocked.size;
+      $("progressText").textContent = `해금 완료: ${n} / 10명`;
+      $("progressFill").style.width = `${n * 10}%`;
+      $("comboBadge").textContent = `COMBO ${state.combo}`;
+    }
+
+    function buildReel(finalChar) {
+      const names = shuffle(CHARACTERS).map((c) => c.name);
+      const track = $("reelTrack");
+      const sequence = [...names, ...names, finalChar.name];
+      track.innerHTML = sequence.map((name) => `<div class="reel-item">${name}</div>`).join("");
+      track.style.transition = "none";
+      track.style.transform = "translateY(0)";
+      const itemH = track.querySelector(".reel-item")?.offsetHeight || 92;
+      const distance = (sequence.length - 1) * itemH;
+      requestAnimationFrame(() => {
+        track.style.transition = "transform 1.15s cubic-bezier(.12,.7,.2,1)";
+        track.style.transform = `translateY(-${distance}px)`;
+      });
+    }
+
+    function showCharacter(char) {
+      state.current = char;
+      $("gameSku").textContent = `${char.sku} · UNSORTED`;
+      $("gameName").textContent = displayName(char);
+      $("gameSilhouette").textContent = char.silhouette;
+      $("gameHint").textContent = char.hint;
+      $("reactLine").textContent = "";
+      $("roundText").textContent = `ROUND ${String(state.unlocked.size + 1).padStart(2, "0")}`;
+      fillFallback($("gameFallback"), char, "default", "#1 기본", true);
+      bindImage($("gameImg"), $("gameFallback"), IMAGE_PATHS.character(char.id, "default"));
+      $("gameImg").alt = char.name;
+      updateProgress();
+    }
+
+    function startRound(reshuffle) {
+      const left = playPool();
+      if (!left.length) {
+        enterArchive();
+        return;
+      }
+      if (reshuffle || !state.queue.length) state.queue = shuffle(left);
+      if (!state.replayAll) state.queue = state.queue.filter((c) => !state.unlocked.has(c.id));
+      if (!state.queue.length) {
+        if (state.replayAll) {
+          state.replayAll = false;
+          enterArchive();
+          return;
+        }
+        state.queue = shuffle(left);
+      }
+      const next = state.queue.shift();
+      state.busy = true;
+      $("pickSkirt").disabled = true;
+      $("pickPants").disabled = true;
+      sfx.roulette();
+      buildReel(next);
+      setTimeout(() => {
+        showCharacter(next);
+        state.busy = false;
+        $("pickSkirt").disabled = false;
+        $("pickPants").disabled = false;
+      }, 1200);
+    }
+
+    function stampUnlock() {
+      const fx = $("stampFx");
+      fx.classList.remove("hidden");
+      fx.querySelector(".stamp").style.animation = "none";
+      void fx.querySelector(".stamp").offsetWidth;
+      fx.querySelector(".stamp").style.animation = "";
+      setTimeout(() => fx.classList.add("hidden"), 900);
+    }
+
+    function judge(pick) {
+      if (state.busy || !state.current) return;
+      sfx.click();
+      const char = state.current;
+      const ok = pick === char.faction;
+      if (ok) {
+        state.busy = true;
+        sfx.correct();
+        stampUnlock();
+        state.unlocked.add(char.id);
+        saveUnlocks();
+        state.combo += 1;
+        $("reactLine").textContent = `${char.name}: "${char.rightQuote}"`;
+        updateProgress();
+        setTimeout(() => {
+          if (state.replayAll) {
+            if (!state.queue.length) {
+              state.replayAll = false;
+              enterArchive();
+            } else {
+              startRound(false);
+            }
+            return;
+          }
+          if (!remainingChars().length) enterArchive();
+          else startRound(false);
+        }, 1400);
+      } else {
+        sfx.wrong();
+        state.combo = 0;
+        updateProgress();
+        document.body.classList.add("shake");
+        $("slotMachine").classList.add("shake");
+        setTimeout(() => {
+          document.body.classList.remove("shake");
+          $("slotMachine").classList.remove("shake");
+        }, 300);
+        const goddessMock = Math.random() < 0.45;
+        $("warnTitle").textContent = goddessMock ? "여신 개입" : `${char.name}의 경고`;
+        $("warnText").textContent = goddessMock ? "야 그걸 틀리냐 ㅋㅋ" : char.wrongQuote;
+        $("warnPop").classList.remove("hidden");
+      }
+    }
+
+    /* ---------- archive ---------- */
+    function toast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.add("hidden"), 1800);
+    }
+
+    function renderArchive() {
+      $("completeBanner").classList.toggle("hidden", state.unlocked.size < 10);
+      const grid = $("skuGrid");
+      const list = CHARACTERS.filter((c) => state.filter === "all" || c.faction === state.filter);
+      grid.innerHTML = list.map((char) => {
+        const open = state.unlocked.has(char.id);
+        return `
+          <button class="sku-card ${open ? "" : "locked"}" data-id="${char.id}" data-faction="${char.faction}" type="button">
+            <div class="sku-top">
+              <span class="mono">${char.sku} · ${open ? (char.faction === "skirt" ? "SKIRT" : "PANTS") : "????"}</span>
+              ${open ? `<span class="sticker sticker-lime">UNLOCKED</span>` : `<span class="sticker sticker-rose">LOCKED</span>`}
+            </div>
+            <div class="img-frame">
+              ${open ? "" : `<span class="lock-chip">LOCK</span>`}
+              <img alt="${open ? char.name : "잠긴 캐릭터"}" ${open ? `data-src="${IMAGE_PATHS.character(char.id, "default")}"` : ""} />
+              <div class="img-fallback"></div>
+            </div>
+            <div class="sku-body">
+              <h3 class="char-name">${open ? displayName(char) : "???"}
+                ${open ? `<span class="${char.faction === "skirt" ? "badge-skirt" : "badge-pants"}">${factionLabel(char.faction)}</span>` : ""}
+                ${open && char.hidden ? `<span class="badge-hidden">HIDDEN</span>` : ""}
+              </h3>
+              <p class="mono meta">${open ? `${char.age}세 · ${char.height} · ${char.job}` : "비공개"}</p>
+              <div class="barcode"></div>
+              <p class="sp-preview">${open ? `💬 "${char.spTalk}"` : "판별기에서 맞추세요"}</p>
+            </div>
+          </button>`;
+      }).join("");
+
+      grid.querySelectorAll(".sku-card").forEach((card) => {
+        const char = CHARACTERS.find((c) => c.id === card.dataset.id);
+        const open = state.unlocked.has(char.id);
+        const img = card.querySelector("img");
+        const fallback = card.querySelector(".img-fallback");
+        fillFallback(fallback, char, "default", "#1 기본", !open);
+        if (open) bindImage(img, fallback, img.dataset.src);
+        else {
+          img.removeAttribute("src");
+          img.classList.add("hidden");
+          fallback.classList.add("show");
+        }
+        card.addEventListener("click", () => {
+          sfx.click();
+          if (!state.unlocked.has(char.id)) {
+            toast("LOCKED — 판별기에서 맞춰야 열린다고");
+            return;
+          }
+          openModal(char);
+        });
+      });
+    }
+
+    function openModal(char) {
+      state.modalChar = char;
+      state.fit = "default";
+      $("modalSku").textContent = `${char.sku} · CARE LABEL`;
+      $("modalName").innerHTML = `${displayName(char)} <span class="${char.faction === "skirt" ? "badge-skirt" : "badge-pants"}">${factionLabel(char.faction)}</span>${char.hidden ? ` <span class="badge-hidden">HIDDEN</span>` : ""}`;
+      $("careTable").innerHTML = `
+        <tr><th>NAME</th><td>${displayName(char)}</td></tr>
+        <tr><th>FACTION</th><td>${factionLabel(char.faction)}</td></tr>
+        <tr><th>AGE</th><td>${char.age}세</td></tr>
+        <tr><th>HEIGHT</th><td>${char.height}</td></tr>
+        <tr><th>JOB</th><td>${char.job}</td></tr>
+        <tr><th>TELL</th><td>${char.tell}</td></tr>
+      `;
+      const bubbles = [
+        ...char.gossip.map((g) => ({ ...g, me: false })),
+        { from: char.name, text: char.spTalk, time: "오후 8:24", unread: 0, me: true, read: true }
+      ];
+      $("chatBody").innerHTML = bubbles.map((b) => `
+        <div class="bubble-row ${b.me ? "me" : ""}">
+          ${b.me ? "" : `<div class="avatar">${b.from.slice(0, 1)}</div>`}
+          <div>
+            ${b.me ? "" : `<div class="who">${b.from}</div>`}
+            <div class="bubble">${b.text}</div>
+          </div>
+          <div class="meta-col">
+            ${b.unread ? `<span class="unread">${b.unread}</span>` : `<span>읽음</span>`}
+            <span>${b.time}</span>
+          </div>
+        </div>
+      `).join("");
+      document.querySelectorAll(".fit-toggles .btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.fit === "default");
+      });
+      renderModalFit();
+      $("charModal").classList.remove("hidden");
+    }
+
+    function renderModalFit() {
+      const char = state.modalChar;
+      if (!char) return;
+      const slot = state.fit === "penalty" ? "패널티 핏" : state.fit === "rest" ? "휴식(무방비)" : "#1 기본";
+      fillFallback($("modalFallback"), char, state.fit, slot);
+      bindImage($("modalImg"), $("modalFallback"), IMAGE_PATHS.character(char.id, state.fit));
+      $("modalImg").alt = `${char.name} ${slot}`;
+    }
+
+    function closeModal() {
+      $("charModal").classList.add("hidden");
+      state.modalChar = null;
+    }
+
+    /* ---------- boot ---------- */
+    function boot() {
+      bindStaticImage($("brandLogo"), $("brandFallback"), IMAGE_PATHS.logo);
+      bindGoddessImage();
+      syncSfxButton();
+      typeGoddess();
+
+      $("sfxToggle").addEventListener("click", () => {
+        state.sfx = !state.sfx;
+        localStorage.setItem(STORAGE_SFX, state.sfx ? "on" : "off");
+        syncSfxButton();
+        if (state.sfx) sfx.click();
+      });
+      $("startBtn").addEventListener("click", () => {
+        ensureAudio();
+        sfx.start();
+        state.replayAll = false;
+        enterGame();
+      });
+      $("pickSkirt").addEventListener("click", () => judge("skirt"));
+      $("pickPants").addEventListener("click", () => judge("pants"));
+      $("warnClose").addEventListener("click", () => {
+        sfx.click();
+        $("warnPop").classList.add("hidden");
+      });
+      $("skipBtn").addEventListener("click", () => {
+        sfx.click();
+        state.replayAll = false;
+        enterArchive();
+      });
+      $("replayBtn").addEventListener("click", () => {
+        sfx.click();
+        state.replayAll = true;
+        state.queue = [];
+        $("archiveStage").classList.remove("active");
+        $("gameStage").classList.add("active");
+        startRound(true);
+      });
+      document.querySelectorAll(".tabs [data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sfx.click();
+          state.filter = btn.dataset.filter;
+          document.querySelectorAll(".tabs [data-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+          renderArchive();
+        });
+      });
+      document.querySelectorAll(".fit-toggles .btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sfx.click();
+          state.fit = btn.dataset.fit;
+          document.querySelectorAll(".fit-toggles .btn").forEach((b) => b.classList.toggle("active", b === btn));
+          renderModalFit();
+        });
+      });
+      $("modalClose").addEventListener("click", () => { sfx.click(); closeModal(); });
+      $("charModal").addEventListener("click", (e) => {
+        if (e.target === $("charModal")) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
+    }
+
+    boot();
+  </script>
+</body>
+</html>
